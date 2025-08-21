@@ -1,0 +1,21 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: card-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./build/h2db/db/iris-hub-db;MODE=PostgreSQL}
+    username: ${DATABASE_USERNAME:card-api}
+    password: ${DATABASE_PASSWORD:}
+  liquibase:
+    change-log: db/changelog/changelog-master.yml
+  h2:
+    console:
+      enabled: true
+security:
+  jwt:
+    secret-key: 2c3nrp2198yrcmnum42tcu[2
+    issuer-url: http://localhost:8080
+#logging:
+#  level:
+#    root: trace
