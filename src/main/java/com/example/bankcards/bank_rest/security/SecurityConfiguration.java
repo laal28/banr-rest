@@ -136,6 +136,9 @@ public class SecurityConfiguration
                                                    .hasAuthority("ADMIN")
                                                    .requestMatchers("/api/v1/cards")
                                                    .hasAuthority("ADMIN")
+                                                   .requestMatchers("/api/v1/transfer")
+                                                   // TODO: Remove admin role
+                                                   .hasAnyAuthority("ADMIN", "USER")
                                                    .requestMatchers("/api/**")
                                                    .authenticated()
                 )

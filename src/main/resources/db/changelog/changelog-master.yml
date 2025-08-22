@@ -3,3 +3,5 @@ databaseChangeLog:
       file: db/changelog/001-init.yaml
   - include:
       file: db/changelog/002-add-card-deleted.yml
+  - include:
+      file: db/changelog/003-add-card-amount.yml

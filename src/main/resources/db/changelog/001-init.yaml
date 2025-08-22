@@ -65,7 +65,7 @@ databaseChangeLog:
             referencedColumnNames: uuid
 
   - changeSet:
-      id: "002-card-transfers"
+      id: "002-card-transfer"
       author: Aleksandr Laptev
       changes:
         - createTable:
@@ -99,7 +99,7 @@ databaseChangeLog:
             referencedTableName: user_info
             referencedColumnNames: uuid
         - createTable:
-            tableName: transfers
+            tableName: transfer
             columns:
               - column:
                   name: uuid
@@ -109,12 +109,12 @@ databaseChangeLog:
                     nullable: false
               - column:
                   name: from_card_number
-                  type: VARCHAR(16)
+                  type: VARCHAR(512)
                   constraints:
                     nullable: false
               - column:
                   name: to_card_number
-                  type: VARCHAR(16)
+                  type: VARCHAR(512)
                   constraints:
                     nullable: false
               - column:
@@ -129,14 +129,14 @@ databaseChangeLog:
                   constraints:
                     nullable: false
         - addForeignKeyConstraint:
-            constraintName: transfers_from_card_id_fk
-            baseTableName: transfers
+            constraintName: transfer_from_card_id_fk
+            baseTableName: transfer
             baseColumnNames: from_card_number
             referencedTableName: card
             referencedColumnNames: number
         - addForeignKeyConstraint:
-            constraintName: transfers_to_card_id_fk
-            baseTableName: transfers
+            constraintName: transfer_to_card_id_fk
+            baseTableName: transfer
             baseColumnNames: to_card_number
             referencedTableName: card
             referencedColumnNames: number

@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: "001-add-amount-column-to-card-table"
+      author: Aleksandr Laptev
+      changes:
+        - addColumn:
+            tableName: card
+            columns:
+              - column:
+                  name: amount
+                  type: NUMERIC(18,2)
+                  defaultValue: 0
+                  constraints:
+                    nullable: true

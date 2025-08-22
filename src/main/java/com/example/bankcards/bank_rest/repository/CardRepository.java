@@ -1,8 +1,19 @@
 package com.example.bankcards.bank_rest.repository;
 
 import com.example.bankcards.bank_rest.entity.Card;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+
+import java.util.Optional;
 
 public interface CardRepository extends JpaRepository<Card, String>
 {
+    @Override
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    <S extends Card> S save(S entity);
+
+    @Override
+    @Lock(LockModeType.PESSIMISTIC_READ)
+    Optional<Card> findById(String s);
 }

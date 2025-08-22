@@ -4,13 +4,19 @@ import com.example.bankcards.bank_rest.dto.CardCreationResultDto;
 import com.example.bankcards.bank_rest.dto.CreateCardResponseDto;
 import com.example.bankcards.bank_rest.entity.Card;
 import com.example.bankcards.bank_rest.entity.CardStatus;
+import com.example.bankcards.bank_rest.entity.User;
 import com.example.bankcards.bank_rest.exception.CardIsAlreadyActicatedException;
 import com.example.bankcards.bank_rest.exception.CardIsBlockedException;
 import com.example.bankcards.bank_rest.exception.CardNotFoundException;
+import com.example.bankcards.bank_rest.exception.InsufficientBalanceException;
 import com.example.bankcards.bank_rest.repository.CardRepository;
+import jakarta.persistence.LockModeType;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -40,7 +46,8 @@ public class CardService
                         Instant.now().plus(cardsPolicyService.getNewCardTtl()),
                         userService.findUserByUuid(uuid),
                         cardsPolicyService.getNewCardStatus(),
-                        false
+                        false,
+                        BigDecimal.ZERO
                 )
         );
 
@@ -92,5 +99,23 @@ public class CardService
         card.setDeleted(true);
 
         cardRepository.save(card);
+    }
+
+    public boolean checkUserCardOwnership(String cardNumber, User user)
+    {
+        return findCardByNumber(cardNumber).getOwner().equals(user);
+    }
+
+    @Transactional
+    public void updateCardsBalances(Card sourceCard, Card recipientCard, BigDecimal amount)
+    {
+        if(sourceCard.getAmount().compareTo(amount) < 0)
+            throw new InsufficientBalanceException();
+
+        sourceCard.setAmount(sourceCard.getAmount().subtract(amount));
+        recipientCard.setAmount(recipientCard.getAmount().add(amount));
+
+        cardRepository.save(sourceCard);
+        cardRepository.save(recipientCard);
     }
 }

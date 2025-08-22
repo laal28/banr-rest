@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -33,5 +34,8 @@ public class Card
 
     @Column(name = "deleted", nullable = false)
     private boolean deleted;
+
+    @Column(name = "amount", precision = 18, scale = 2)
+    private BigDecimal amount;
 
 }
