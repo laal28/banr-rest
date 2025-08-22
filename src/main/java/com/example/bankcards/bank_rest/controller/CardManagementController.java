@@ -18,7 +18,7 @@ import java.util.UUID;
 @Tag(name = "Card management", description = "API for cards management")
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/cards")
+@RequestMapping("/api/v1/card/management")
 public class CardManagementController
 {
     private final CardService cardService;
