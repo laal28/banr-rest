@@ -6,10 +6,7 @@ import com.example.bankcards.bank_rest.dto.CreateCardResponseDto;
 import com.example.bankcards.bank_rest.entity.Card;
 import com.example.bankcards.bank_rest.entity.CardStatus;
 import com.example.bankcards.bank_rest.entity.User;
-import com.example.bankcards.bank_rest.exception.CardIsAlreadyActicatedException;
-import com.example.bankcards.bank_rest.exception.CardIsBlockedException;
-import com.example.bankcards.bank_rest.exception.CardNotFoundException;
-import com.example.bankcards.bank_rest.exception.InsufficientBalanceException;
+import com.example.bankcards.bank_rest.exception.*;
 import com.example.bankcards.bank_rest.repository.CardRepository;
 import jakarta.persistence.LockModeType;
 import lombok.RequiredArgsConstructor;
@@ -114,6 +111,9 @@ public class CardService
     {
         if(sourceCard.getAmount().compareTo(amount) < 0)
             throw new InsufficientBalanceException();
+        if(sourceCard.getValidUntil().isBefore(Instant.now()) ||
+           recipientCard.getValidUntil().isBefore(Instant.now()))
+            throw new ExpiredCardException();
 
         sourceCard.setAmount(sourceCard.getAmount().subtract(amount));
         recipientCard.setAmount(recipientCard.getAmount().add(amount));
