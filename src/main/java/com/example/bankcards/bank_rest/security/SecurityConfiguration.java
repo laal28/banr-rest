@@ -137,7 +137,12 @@ public class SecurityConfiguration
                 }))
                 .sessionManagement(sm ->
                                            sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(auth -> auth.requestMatchers("/api/**").authenticated()
+                .authorizeHttpRequests(auth ->
+                                                    auth
+                                                   .requestMatchers("/api/v1/usermanagement")
+                                                   .hasAuthority("ADMIN")
+                                                   .requestMatchers("/api/**")
+                                                   .authenticated()
                 )
                 .oauth2ResourceServer((oauth2) ->
                                               oauth2.jwt(Customizer.withDefaults()));

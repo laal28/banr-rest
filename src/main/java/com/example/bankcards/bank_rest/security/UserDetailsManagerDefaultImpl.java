@@ -6,6 +6,7 @@ import com.example.bankcards.bank_rest.entity.UserRole;
 import com.example.bankcards.bank_rest.exception.InvalidOldPasswordException;
 import com.example.bankcards.bank_rest.repository.UserRepository;
 import com.example.bankcards.bank_rest.repository.UserRoleRepository;
+import com.example.bankcards.bank_rest.service.UserService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.core.log.LogMessage;
@@ -31,27 +32,26 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class UserDetailsManagerDefaultImpl implements UserDetailsManager
 {
-    private final UserRepository userRepository;
+    private final UserService userService;
+    private final PasswordEncoder passwordEncoder;
     private final UserRoleRepository userRoleRepository;
     private final SecurityContextHolderStrategy securityContextHolderStrategy = SecurityContextHolder
                                                                                         .getContextHolderStrategy();
-    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void createUser(UserDetails user)
     {
-        userRepository.save(new User(
-                null,
+        userService.createUser(
                 user.getUsername(),
-                passwordEncoder.encode(user.getPassword()),
-                mapUserAuthorities(user.getAuthorities()))
+                user.getPassword(),
+                mapUserAuthorities(user.getAuthorities())
         );
     }
 
     @Override
     public void updateUser(UserDetails user)
     {
-        User userFromDb = userRepository.findByUsername(user.getUsername());
+        User userFromDb = userService.findUserByUsername(user.getUsername());
 
         userFromDb.setUsername(user.getUsername());
         userFromDb.setPassword_hash(user.getPassword());
@@ -59,7 +59,7 @@ public class UserDetailsManagerDefaultImpl implements UserDetailsManager
                 mapUserAuthorities(user.getAuthorities())
         );
 
-        userRepository.save(userFromDb);
+        userService.updateUser(userFromDb);
     }
 
     private Set<UserRole> mapUserAuthorities(Collection<? extends GrantedAuthority> authorities)
@@ -74,7 +74,7 @@ public class UserDetailsManagerDefaultImpl implements UserDetailsManager
     @Override
     public void deleteUser(String username)
     {
-        userRepository.deleteByUsername(username);
+        userService.deleteUser(username);
     }
 
     @Override
@@ -90,24 +90,23 @@ public class UserDetailsManagerDefaultImpl implements UserDetailsManager
 
         log.debug("Changing password for user '{}'", username);
 
-        User user = userRepository.findByUsername(username);
+        User user = userService.findUserByUsername(username);
 
         if(!passwordEncoder.encode(oldPassword).equals(user.getPassword_hash()))
             throw new InvalidOldPasswordException();
 
-        user.setPassword_hash(passwordEncoder.encode(newPassword));
-        userRepository.save(user);
+        userService.updateUserPassword(user.getUuid(), newPassword);
     }
 
     @Override
     public boolean userExists(String username)
     {
-        return userRepository.existsByUsername(username);
+        return userService.userExist(username);
     }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException
     {
-        return new CardRestUserDetails(userRepository.findByUsername(username));
+        return new CardRestUserDetails(userService.findUserByUsername(username));
     }
 }
