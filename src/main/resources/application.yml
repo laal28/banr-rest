@@ -4,7 +4,7 @@ spring:
   application:
     name: card-api
   datasource:
-    url: ${DATABASE_URL:jdbc:h2:file:./build/h2db/db/iris-hub-db;MODE=PostgreSQL}
+    url: ${DATABASE_URL:jdbc:h2:file:./build/h2db/db/iris-hub-db;DB_CLOSE_DELAY=-1;NON_KEYWORDS=key;MODE=PostgreSQL}
     username: ${DATABASE_USERNAME:card-api}
     password: ${DATABASE_PASSWORD:}
   liquibase:
@@ -14,7 +14,7 @@ spring:
       enabled: true
 security:
   jwt:
-    secret-key: 2c3nrp2198yrcmnum42tcu[2
+    secret-key: 9a8b7c6d5e4f3g2h1i0j9k8l7m6n5o4p3q2r1s0t
     issuer-url: http://localhost:8080
 #logging:
 #  level:

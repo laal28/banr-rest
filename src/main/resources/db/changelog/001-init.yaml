@@ -4,7 +4,7 @@ databaseChangeLog:
       author: you
       changes:
         - createTable:
-            tableName: user
+            tableName: user_info
             columns:
               - column:
                   name: uuid
@@ -39,7 +39,7 @@ databaseChangeLog:
                   name: name
                   type: VARCHAR(50)
         - createTable:
-            tableName: user_userRoles
+            tableName: user_user_roles
             columns:
               - column:
                   name: user_id
@@ -53,13 +53,13 @@ databaseChangeLog:
                     nullable: false
         - addForeignKeyConstraint:
             constraintName: user_roles_user_id_fk
-            baseTableName: user_userRoles
+            baseTableName: user_user_roles
             baseColumnNames: user_id
-            referencedTableName: user
+            referencedTableName: user_info
             referencedColumnNames: uuid
         - addForeignKeyConstraint:
             constraintName: user_roles_role_name_id_fk
-            baseTableName: user_userRoles
+            baseTableName: user_user_roles
             baseColumnNames: user_role_id
             referencedTableName: user_role
             referencedColumnNames: uuid
@@ -105,7 +105,7 @@ databaseChangeLog:
             constraintName: cards_user_fk
             baseTableName: cards
             baseColumnNames: owner_id
-            referencedTableName: user
+            referencedTableName: user_info
             referencedColumnNames: uuid
         - addAutoIncrement:
             tableName: cards

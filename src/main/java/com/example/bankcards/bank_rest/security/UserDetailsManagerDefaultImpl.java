@@ -2,6 +2,7 @@ package com.example.bankcards.bank_rest.security;
 
 import com.example.bankcards.bank_rest.entity.CardRestUserDetails;
 import com.example.bankcards.bank_rest.entity.User;
+import com.example.bankcards.bank_rest.entity.UserRole;
 import com.example.bankcards.bank_rest.exception.InvalidOldPasswordException;
 import com.example.bankcards.bank_rest.repository.UserRepository;
 import com.example.bankcards.bank_rest.repository.UserRoleRepository;
@@ -21,6 +22,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.UserDetailsManager;
 import org.springframework.stereotype.Component;
 
+import java.util.Collection;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Log4j2
@@ -38,9 +41,10 @@ public class UserDetailsManagerDefaultImpl implements UserDetailsManager
     public void createUser(UserDetails user)
     {
         userRepository.save(new User(
+                null,
                 user.getUsername(),
                 passwordEncoder.encode(user.getPassword()),
-                user.getAuthorities())
+                mapUserAuthorities(user.getAuthorities()))
         );
     }
 
@@ -52,14 +56,19 @@ public class UserDetailsManagerDefaultImpl implements UserDetailsManager
         userFromDb.setUsername(user.getUsername());
         userFromDb.setPassword_hash(user.getPassword());
         userFromDb.setUserRoles(
-                user.getAuthorities()
-                        .stream()
-                        .map(GrantedAuthority::getAuthority)
-                        .map(userRoleRepository::findByName)
-                        .collect(Collectors.toSet())
+                mapUserAuthorities(user.getAuthorities())
         );
 
         userRepository.save(userFromDb);
+    }
+
+    private Set<UserRole> mapUserAuthorities(Collection<? extends GrantedAuthority> authorities)
+    {
+        return authorities
+                   .stream()
+                   .map(GrantedAuthority::getAuthority)
+                   .map(userRoleRepository::findByName)
+                   .collect(Collectors.toSet());
     }
 
     @Override

@@ -1,7 +1,9 @@
 package com.example.bankcards.bank_rest.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.UuidGenerator;
 import org.springframework.security.core.GrantedAuthority;
@@ -14,7 +16,9 @@ import java.util.UUID;
 @Getter
 @Setter
 @Entity
-@Table(name = "user")
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "user_info")
 public class User
 {
     @Id
@@ -34,8 +38,4 @@ public class User
             inverseJoinColumns = @JoinColumn(name = "user_role_id"))
     private Set<UserRole> userRoles = new LinkedHashSet<>();
 
-    public User(String username, String password, Collection<? extends GrantedAuthority> authorities)
-    {
-
-    }
 }

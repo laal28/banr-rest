@@ -20,6 +20,8 @@ import org.springframework.security.config.annotation.web.configurers.HeadersCon
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.core.OAuth2TokenValidatorResult;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
@@ -32,6 +34,8 @@ import org.springframework.web.cors.CorsConfiguration;
 
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
+import java.time.Instant;
+import java.util.Base64;
 import java.util.List;
 
 @Configuration
@@ -40,17 +44,23 @@ import java.util.List;
 public class SecurityConfiguration
 {
     @Bean
-    public JwtEncoder jwtEncoder(@Value("security.jwt.secret-key") String jwtSecretKey)
-    {
-        SecretKey originalKey = new SecretKeySpec(jwtSecretKey.getBytes(), "AES");
-        JWKSource<SecurityContext> immutableSecret = new ImmutableSecret<>(originalKey);
-        return new NimbusJwtEncoder(immutableSecret);
+    JwtEncoder jwtEncoder(@Value("${security.jwt.secret-key}") String jwtKey) {
+        return new NimbusJwtEncoder(new ImmutableSecret<>(jwtKey.getBytes()));
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(@Value("security.jwt.secret-key") String jwtSecretKey) {
-        SecretKey originalKey = new SecretKeySpec(jwtSecretKey.getBytes(), "AES");
-        return NimbusJwtDecoder.withSecretKey(originalKey).build();
+    JwtDecoder jwtDecoder(@Value("${security.jwt.secret-key}") String jwtKey) {
+        byte[] bytes = jwtKey.getBytes();
+        SecretKeySpec originalKey = new SecretKeySpec(bytes, 0, bytes.length, "HmacSHA256");
+        NimbusJwtDecoder jwtDecoder = NimbusJwtDecoder
+                                              .withSecretKey(originalKey).macAlgorithm(MacAlgorithm.HS256).build();
+
+        jwtDecoder.setJwtValidator(token1 -> token1.getExpiresAt().isAfter(
+                Instant.now()) ?
+                                             OAuth2TokenValidatorResult.success() :
+                                             OAuth2TokenValidatorResult.failure());
+
+        return jwtDecoder;
     }
 
     @Bean
