@@ -132,4 +132,15 @@ public class CardService
                                card.getStatus()
                        ));
     }
+
+    public CardInfoDto findCardInfoByNumber(String cardNumber)
+    {
+        var card = findCardByNumber(cardNumber);
+        return new CardInfoDto(
+                cardNumberEncrytpionService.decryptCardNumber(card.getId()),
+                card.getOwner().getUuid(),
+                card.getAmount(),
+                card.getStatus()
+        );
+    }
 }
