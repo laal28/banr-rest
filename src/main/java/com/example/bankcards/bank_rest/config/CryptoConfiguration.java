@@ -1,13 +1,18 @@
 package com.example.bankcards.bank_rest.config;
 
 import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 
 import javax.crypto.Cipher;
 import javax.crypto.NoSuchPaddingException;
 
 import java.security.*;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.PKCS8EncodedKeySpec;
+import java.security.spec.X509EncodedKeySpec;
 import java.util.Base64;
 
 @Log4j2
@@ -43,43 +48,33 @@ public class CryptoConfiguration
     }
 
     @Bean
-    public PublicKey cardNumberCryptoPublicKey(
-            KeyPair cardNumberCryptoKeyPair
-    )
+    @Lazy
+    public KeyFactory carnNumberKeyFactory() throws NoSuchAlgorithmException
     {
-        return cardNumberCryptoKeyPair.getPublic();
+        return KeyFactory.getInstance("RSA");
+    }
+
+    @Bean
+    public PublicKey cardNumberCryptoPublicKey(
+            @Value("${crypto.cards.public}")
+            String publicKey,
+            KeyFactory carnNumberKeyFactory
+    ) throws InvalidKeySpecException
+    {
+        log.info("Loaded public key from properties");
+        return carnNumberKeyFactory.generatePublic(
+                new X509EncodedKeySpec(Base64.getDecoder().decode(publicKey)));
     }
 
     @Bean
     public PrivateKey cardNumberCryptoPrivateKey(
-            KeyPair cardNumberCryptoKeyPair
-    )
+            @Value("${crypto.cards.private}")
+            String privateKey,
+            KeyFactory carnNumberKeyFactory
+    ) throws InvalidKeySpecException
     {
-        return cardNumberCryptoKeyPair.getPrivate();
-    }
-
-    @Bean
-    public KeyPair cardNumberCryptoKeyPair() throws NoSuchAlgorithmException
-    {
-        SecureRandom secureRandom
-                = new SecureRandom();
-        KeyPairGenerator keyPairGenerator
-                = KeyPairGenerator.getInstance("RSA");
-
-        keyPairGenerator.initialize(
-                2048, secureRandom);
-        KeyPair keyPair = keyPairGenerator
-                       .generateKeyPair();
-
-        // TODO: Remove secrets logging
-        log.info(
-                """
-                        ===================================================
-                        Generated new RSA key pair: private: {} , public: {}
-                        ====================================================""",
-                Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()),
-                Base64.getEncoder().encodeToString(keyPair.getPublic().getEncoded()));
-
-        return keyPair;
+        log.info("Loaded private key from properties");
+        return carnNumberKeyFactory.generatePrivate(
+                new PKCS8EncodedKeySpec(Base64.getDecoder().decode(privateKey)));
     }
 }
