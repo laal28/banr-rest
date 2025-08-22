@@ -83,6 +83,7 @@ public class SecurityConfiguration
 
     @Bean
     @Order(2)
+    @Profile("!prod")
     public SecurityFilterChain apiDocsFilterChain(HttpSecurity http) throws Exception
     {
         http
@@ -103,6 +104,7 @@ public class SecurityConfiguration
 
     @Bean
     @Order(3)
+    @Profile("!prod")
     public SecurityFilterChain h2ConsoleSecurityFilterChain(HttpSecurity http) throws Exception {
         http
                 .securityMatcher(request -> {
