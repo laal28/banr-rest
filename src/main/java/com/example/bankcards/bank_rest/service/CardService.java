@@ -2,17 +2,14 @@ package com.example.bankcards.bank_rest.service;
 
 import com.example.bankcards.bank_rest.dto.CardCreationResultDto;
 import com.example.bankcards.bank_rest.dto.CardInfoDto;
-import com.example.bankcards.bank_rest.dto.CreateCardResponseDto;
 import com.example.bankcards.bank_rest.entity.Card;
 import com.example.bankcards.bank_rest.entity.CardStatus;
 import com.example.bankcards.bank_rest.entity.User;
 import com.example.bankcards.bank_rest.exception.*;
 import com.example.bankcards.bank_rest.repository.CardRepository;
-import jakarta.persistence.LockModeType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

@@ -1,8 +1,6 @@
 package com.example.bankcards.bank_rest.controller;
 
 
-import com.example.bankcards.bank_rest.dto.CreateCardRequestDto;
-import com.example.bankcards.bank_rest.dto.CreateCardResponseDto;
 import com.example.bankcards.bank_rest.dto.NewTransferRequestDto;
 import com.example.bankcards.bank_rest.dto.TransferResultResponseDto;
 import com.example.bankcards.bank_rest.service.SessionService;

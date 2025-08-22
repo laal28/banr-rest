@@ -2,18 +2,12 @@ package com.example.bankcards.bank_rest.controller;
 
 import com.example.bankcards.bank_rest.dto.CreateCardRequestDto;
 import com.example.bankcards.bank_rest.dto.CreateCardResponseDto;
-import com.example.bankcards.bank_rest.dto.CreateUserRequestDto;
-import com.example.bankcards.bank_rest.dto.CreateUserResponseDto;
-import com.example.bankcards.bank_rest.entity.User;
-import com.example.bankcards.bank_rest.entity.UserRole;
 import com.example.bankcards.bank_rest.service.CardService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.UUID;
 
 @Tag(name = "Card management", description = "API for cards management")
 @RestController

@@ -137,11 +137,9 @@ public class SecurityConfiguration
                                                    .requestMatchers("/api/v1/cards/management")
                                                    .hasAuthority("ADMIN")
                                                    .requestMatchers("/api/v1/transfer")
-                                                   // TODO: Remove admin role
-                                                   .hasAnyAuthority("ADMIN", "USER")
+                                                   .hasAnyAuthority("USER")
                                                    .requestMatchers("/api/v1/cards")
-                                                    // TODO: Remove admin role
-                                                   .hasAnyAuthority("USER", "ADMIN")
+                                                   .hasAnyAuthority("USER")
                                                    .requestMatchers("/api/**")
                                                    .authenticated()
                 )
@@ -154,23 +152,6 @@ public class SecurityConfiguration
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
-
-//    @Bean
-//    public UserDetailsService userDetailsService(DataSource dataSource)
-//    {
-//        return new JdbcUserDetailsManager(dataSource);
-//    }
-
-//    @Bean
-//    public AuthenticationProvider authenticationProvider(
-//            UserDetailsService userDetailsService,
-//            PasswordEncoder passwordEncoder
-//    )
-//    {
-//        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
-//        provider.setPasswordEncoder(passwordEncoder);
-//        return provider;
-//    }
 
     @Bean
     public AuthenticationManager authenticationManager(AuthenticationConfiguration config) throws Exception

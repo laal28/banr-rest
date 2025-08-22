@@ -6,9 +6,7 @@ import com.example.bankcards.bank_rest.entity.User;
 import com.example.bankcards.bank_rest.exception.CannotTransferToSameCardException;
 import com.example.bankcards.bank_rest.exception.ForbiddenException;
 import com.example.bankcards.bank_rest.repository.TransferRepository;
-import jakarta.persistence.LockModeType;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.jpa.repository.Lock;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
