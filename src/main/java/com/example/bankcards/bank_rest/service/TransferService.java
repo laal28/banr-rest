@@ -35,7 +35,7 @@ public class TransferService
 
         if(!cardService.checkUserCardOwnership(sourceCardNumber, sender) ||
            !cardService.checkUserCardOwnership(recipientCardNumber, sender))
-            throw new ForbiddenException("User trying to send from card that they don't own!");
+            throw new ForbiddenException("User trying to use card that they don't own!");
 
         Card sourceCard = cardService.findCardByNumber(sourceCardNumber);
         Card recipientCard = cardService.findCardByNumber(recipientCardNumber);
