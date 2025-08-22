@@ -1,0 +1,17 @@
+services:
+  bank-rest:
+    image: bank-rest:0.0.1-SNAPSHOT
+    ports:
+      - 8080:8080
+    env_file: .env
+    depends_on:
+      - postgres
+  postgres:
+    hostname: postgres
+    image: postgres:13.22
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_PASSWORD: card_api
+    volumes:
+      - ./services/postgres/migration:/docker-entrypoint-initdb.d
