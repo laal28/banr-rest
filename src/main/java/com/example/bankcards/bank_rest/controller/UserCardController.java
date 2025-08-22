@@ -51,7 +51,7 @@ public class UserCardController
         cardService.checkUserCardOwnership(cardNumber, sessionService.getCurrentRequestAuthenticatedUser());
         var card = cardService.findCardInfoByNumber(cardNumber);
         return new UserGetCardInfoResponseDto(
-                card.number().substring(0, 4).concat(CARD_MASKED_SUFFIX),
+                card.number(),
                 card.status(),
                 card.balance()
         );
