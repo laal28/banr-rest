@@ -1,6 +1,7 @@
 package com.example.bankcards.bank_rest.service;
 
 import com.example.bankcards.bank_rest.dto.CardCreationResultDto;
+import com.example.bankcards.bank_rest.dto.CardInfoDto;
 import com.example.bankcards.bank_rest.dto.CreateCardResponseDto;
 import com.example.bankcards.bank_rest.entity.Card;
 import com.example.bankcards.bank_rest.entity.CardStatus;
@@ -12,6 +13,8 @@ import com.example.bankcards.bank_rest.exception.InsufficientBalanceException;
 import com.example.bankcards.bank_rest.repository.CardRepository;
 import jakarta.persistence.LockModeType;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -117,5 +120,16 @@ public class CardService
 
         cardRepository.save(sourceCard);
         cardRepository.save(recipientCard);
+    }
+
+    public Page<CardInfoDto> getAllCardsForUser(User owner, Pageable pageable)
+    {
+        return cardRepository.findByOwner(owner, pageable)
+                       .map(card -> new CardInfoDto(
+                               cardNumberEncrytpionService.decryptCardNumber(card.getId()),
+                               card.getOwner().getUuid(),
+                               card.getAmount(),
+                               card.getStatus()
+                       ));
     }
 }

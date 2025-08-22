@@ -16,7 +16,7 @@ import java.util.UUID;
 @Tag(name = "User administration", description = "API for user administration")
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/user/management")
+@RequestMapping("/api/v1/users/management")
 public class UserAdministrationController
 {
     private final UserService userService;

@@ -132,13 +132,16 @@ public class SecurityConfiguration
                                            sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth ->
                                                     auth
-                                                   .requestMatchers("/api/v1/usermanagement")
+                                                   .requestMatchers("/api/v1/users/management")
                                                    .hasAuthority("ADMIN")
-                                                   .requestMatchers("/api/v1/cards")
+                                                   .requestMatchers("/api/v1/cards/management")
                                                    .hasAuthority("ADMIN")
                                                    .requestMatchers("/api/v1/transfer")
                                                    // TODO: Remove admin role
                                                    .hasAnyAuthority("ADMIN", "USER")
+                                                   .requestMatchers("/api/v1/cards")
+                                                    // TODO: Remove admin role
+                                                   .hasAnyAuthority("USER", "ADMIN")
                                                    .requestMatchers("/api/**")
                                                    .authenticated()
                 )
