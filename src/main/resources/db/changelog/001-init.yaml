@@ -1,7 +1,7 @@
 databaseChangeLog:
   - changeSet:
       id: "001-users-roles"
-      author: you
+      author: Aleksandr Laptev
       changes:
         - createTable:
             tableName: user_info
@@ -65,30 +65,25 @@ databaseChangeLog:
             referencedColumnNames: uuid
 
   - changeSet:
-      id: "002-cards-transfers"
-      author: you
+      id: "002-card-transfers"
+      author: Aleksandr Laptev
       changes:
         - createTable:
-            tableName: cards
+            tableName: card
             columns:
               - column:
-                  name: id
-                  type: BIGSERIAL
+                  name: number
+                  type: VARCHAR(512)
                   constraints:
                     primaryKey: true
                     nullable: false
               - column:
-                  name: owner_id
+                  name: owner_uuid
                   type: UUID
                   constraints:
                     nullable: false
               - column:
-                  name: number_enc
-                  type: BYTEA
-                  constraints:
-                    nullable: false
-              - column:
-                  name: expiry
+                  name: valid_until
                   type: DATE
                   constraints:
                     nullable: false
@@ -97,37 +92,29 @@ databaseChangeLog:
                   type: VARCHAR(20)
                   constraints:
                     nullable: false
-              - column:
-                  name: balance
-                  type: NUMERIC(18,2)
-                  defaultValueNumeric: 0
         - addForeignKeyConstraint:
-            constraintName: cards_user_fk
-            baseTableName: cards
-            baseColumnNames: owner_id
+            constraintName: card_user_fk
+            baseTableName: card
+            baseColumnNames: owner_uuid
             referencedTableName: user_info
             referencedColumnNames: uuid
-        - addAutoIncrement:
-            tableName: cards
-            columnName: id
-            columnDataType: BIGSERIAL
         - createTable:
             tableName: transfers
             columns:
               - column:
-                  name: id
-                  type: BIGSERIAL
+                  name: uuid
+                  type: UUID
                   constraints:
                     primaryKey: true
                     nullable: false
               - column:
-                  name: from_card_id
-                  type: BIGINT
+                  name: from_card_number
+                  type: VARCHAR(16)
                   constraints:
                     nullable: false
               - column:
-                  name: to_card_id
-                  type: BIGINT
+                  name: to_card_number
+                  type: VARCHAR(16)
                   constraints:
                     nullable: false
               - column:
@@ -144,16 +131,12 @@ databaseChangeLog:
         - addForeignKeyConstraint:
             constraintName: transfers_from_card_id_fk
             baseTableName: transfers
-            baseColumnNames: from_card_id
-            referencedTableName: cards
-            referencedColumnNames: id
+            baseColumnNames: from_card_number
+            referencedTableName: card
+            referencedColumnNames: number
         - addForeignKeyConstraint:
             constraintName: transfers_to_card_id_fk
             baseTableName: transfers
-            baseColumnNames: to_card_id
-            referencedTableName: cards
-            referencedColumnNames: id
-        - addAutoIncrement:
-            tableName: transfers
-            columnName: id
-            columnDataType: BIGSERIAL
+            baseColumnNames: to_card_number
+            referencedTableName: card
+            referencedColumnNames: number
