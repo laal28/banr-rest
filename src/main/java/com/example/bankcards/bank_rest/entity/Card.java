@@ -31,4 +31,7 @@ public class Card
     @Enumerated
     private CardStatus status;
 
+    @Column(name = "deleted", nullable = false)
+    private boolean deleted;
+
 }

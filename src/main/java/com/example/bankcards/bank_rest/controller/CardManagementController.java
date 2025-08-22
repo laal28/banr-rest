@@ -11,10 +11,9 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.UUID;
 
 @Tag(name = "Card management", description = "API for cards management")
 @RestController
@@ -39,5 +38,32 @@ public class CardManagementController
                 cardCreationResult.status().name(),
                 cardCreationResult.ownerUuid()
         );
+    }
+
+    @Operation(summary = "Activate card")
+    @PatchMapping("/{cardNumber}/activate")
+    public void createCard(
+            @PathVariable String cardNumber
+    )
+    {
+        cardService.activateCard(cardNumber);
+    }
+
+    @Operation(summary = "Block card")
+    @PatchMapping("/{cardNumber}/block")
+    public void blockCard(
+            @PathVariable String cardNumber
+    )
+    {
+        cardService.blockCard(cardNumber);
+    }
+
+    @Operation(summary = "Delete card")
+    @DeleteMapping("/{cardNumber}")
+    public void deleteCard(
+            @PathVariable String cardNumber
+    )
+    {
+        cardService.deleteCard(cardNumber);
     }
 }
