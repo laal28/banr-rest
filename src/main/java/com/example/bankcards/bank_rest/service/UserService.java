@@ -22,6 +22,7 @@ public class UserService
     private final UserRepository userRepository;
     private final UserRoleRepository userRoleRepository;
     private final PasswordEncoder passwordEncoder;
+    private final PasswordGenerationService passwordGenerationService;
 
     public User createUser(String username, String password, Set<UserRole> userRoles)
     {
@@ -83,5 +84,13 @@ public class UserService
                     ))
                       .collect(Collectors.toSet())
         );
+    }
+
+    public String resetUserPassword(UUID userUuid)
+    {
+        String newPassword = passwordGenerationService.generatePassword();
+        updateUserPassword(userUuid, newPassword);
+
+        return newPassword;
     }
 }

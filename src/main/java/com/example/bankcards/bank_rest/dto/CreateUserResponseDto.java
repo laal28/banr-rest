@@ -9,6 +9,8 @@ import java.util.UUID;
 public record CreateUserResponseDto(
         @Schema(description = "Username", example = "user")
         String username,
+        @Schema(description = "User UUID", example = "300ee4a7-82be-494d-bda8-ab39185d0b30")
+        UUID uuid,
         @Schema(description = "List of roles UUIDs")
         List<UUID> rolesUuids
 ) {}
