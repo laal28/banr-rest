@@ -107,6 +107,16 @@ public class CardService
            recipientCard.getValidUntil().isBefore(Instant.now()))
             throw new ExpiredCardException();
 
+        if(sourceCard.isDeleted() || sourceCard.getStatus().equals(CardStatus.BLOCKED))
+            throw new CardIsBlockedException();
+        if(recipientCard.isDeleted() || recipientCard.getStatus().equals(CardStatus.BLOCKED))
+            throw new CardIsBlockedException();
+
+        if(sourceCard.getStatus().equals(CardStatus.NEW))
+            throw new NotActiveCardException();
+        if(recipientCard.getStatus().equals(CardStatus.NEW))
+            throw new NotActiveCardException();
+
         sourceCard.setAmount(sourceCard.getAmount().subtract(amount));
         recipientCard.setAmount(recipientCard.getAmount().add(amount));
 
