@@ -1,6 +1,7 @@
 package com.example.bankcards.bank_rest.controller;
 
 import com.example.bankcards.bank_rest.dto.UserGetCardInfoResponseDto;
+import com.example.bankcards.bank_rest.exception.ForbiddenException;
 import com.example.bankcards.bank_rest.service.CardService;
 import com.example.bankcards.bank_rest.service.SessionService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -46,7 +47,9 @@ public class UserCardController
             @PathVariable String cardNumber
     )
     {
-        cardService.checkUserCardOwnership(cardNumber, sessionService.getCurrentRequestAuthenticatedUser());
+        if(!cardService.checkUserCardOwnership(cardNumber, sessionService.getCurrentRequestAuthenticatedUser()))
+            throw new ForbiddenException("Card is not owned by this user!");
+
         var card = cardService.findCardInfoByNumber(cardNumber);
         return new UserGetCardInfoResponseDto(
                 card.number(),
