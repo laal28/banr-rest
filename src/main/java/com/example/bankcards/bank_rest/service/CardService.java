@@ -8,6 +8,7 @@ import com.example.bankcards.bank_rest.entity.User;
 import com.example.bankcards.bank_rest.exception.*;
 import com.example.bankcards.bank_rest.repository.CardRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -18,7 +19,6 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Service
-@RequiredArgsConstructor
 public class CardService
 {
     private final CardRepository cardRepository;
@@ -26,6 +26,22 @@ public class CardService
     private final CardsPolicyService cardsPolicyService;
     private final CardNumberGenerationService cardNumberGenerationService;
     private final CardNumberEncrytpionService cardNumberEncrytpionService;
+
+    public CardService(
+            CardRepository cardRepository,
+            @Lazy
+            UserService userService,
+            CardsPolicyService cardsPolicyService,
+            CardNumberGenerationService cardNumberGenerationService,
+            CardNumberEncrytpionService cardNumberEncrytpionService
+    )
+    {
+        this.cardRepository = cardRepository;
+        this.userService = userService;
+        this.cardsPolicyService = cardsPolicyService;
+        this.cardNumberGenerationService = cardNumberGenerationService;
+        this.cardNumberEncrytpionService = cardNumberEncrytpionService;
+    }
 
     private String generateCardNumber()
     {
