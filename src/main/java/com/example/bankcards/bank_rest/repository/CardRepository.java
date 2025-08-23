@@ -8,7 +8,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 
+import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 public interface CardRepository extends JpaRepository<Card, String>
 {
@@ -21,4 +23,6 @@ public interface CardRepository extends JpaRepository<Card, String>
     Optional<Card> findById(String s);
 
     Page<Card> findByOwner(User owner, Pageable pageable);
+
+    List<Card> findByOwner_Uuid(UUID uuid);
 }

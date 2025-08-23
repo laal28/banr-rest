@@ -79,12 +79,7 @@ public class CardService
     public void blockCard(String cardNumber)
     {
         Card card = findCardByNumber(cardNumber);
-        if(card.getStatus().equals(CardStatus.BLOCKED))
-            throw new CardIsBlockedException();
-
-        card.setStatus(CardStatus.BLOCKED);
-
-        cardRepository.save(card);
+        blockCard(card);
     }
 
     public void deleteCard(String cardNumber)
@@ -139,5 +134,21 @@ public class CardService
                 card.getAmount(),
                 card.getStatus()
         );
+    }
+
+    public void blockAllCardsForUser(UUID uuid)
+    {
+        cardRepository.findByOwner_Uuid(uuid)
+                .forEach(this::blockCard);
+    }
+
+    private void blockCard(Card card)
+    {
+        if(card.getStatus().equals(CardStatus.BLOCKED))
+            throw new CardIsBlockedException();
+
+        card.setStatus(CardStatus.BLOCKED);
+
+        cardRepository.save(card);
     }
 }

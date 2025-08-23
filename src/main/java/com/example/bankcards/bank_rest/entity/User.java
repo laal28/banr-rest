@@ -36,4 +36,7 @@ public class User
             inverseJoinColumns = @JoinColumn(name = "user_role_id"))
     private Set<UserRole> userRoles = new LinkedHashSet<>();
 
+    @Column(name = "deleted", nullable = false)
+    private boolean deleted;
+
 }

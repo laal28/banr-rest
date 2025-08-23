@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: "001-add-deleted-column-to-card-table"
+      author: Aleksandr Laptev
+      changes:
+        - addColumn:
+            tableName: user
+            columns:
+              - column:
+                  name: deleted
+                  type: boolean
+                  defaultValue: false
+                  constraints:
+                    nullable: true
