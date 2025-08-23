@@ -4,13 +4,19 @@ import com.example.bankcards.bank_rest.dto.GetTokenRequestDto;
 import com.example.bankcards.bank_rest.dto.GetTokenResponseDto;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.TestComponent;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.*;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -51,5 +57,20 @@ public class LoginUtil
         tokenCache.put(username, token);
 
         return token;
+    }
+
+    public String obtainSelfSignedJWT(String username)
+    {
+        Instant now = Instant.now();
+        JwtEncoder jwtEncoder = new NimbusJwtEncoder(new ImmutableSecret<>("1n3c7412039cfn18y704184ycn1r232e".getBytes()));
+        JwtClaimsSet claims = JwtClaimsSet.builder()
+                                          .subject(username)
+                                          .issuer("jwtIssuer")
+                                          .issuedAt(now)
+                                          .expiresAt(now.plus(1, ChronoUnit.HOURS))
+                                          .claim("scope", List.of("USER"))
+                                          .build();
+        return jwtEncoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims))
+                         .getTokenValue();
     }
 }

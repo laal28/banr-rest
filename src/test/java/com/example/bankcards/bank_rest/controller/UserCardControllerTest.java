@@ -11,6 +11,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.type.TypeFactory;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.nimbusds.jwt.SignedJWT;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
@@ -23,6 +24,8 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.List;
@@ -159,5 +162,19 @@ class UserCardControllerTest
                 .contentType(MediaType.APPLICATION_JSON)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + loginUtil.obtainJwt(user2_username, user2_password))
         ).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void getCardInfoWithJwtWithInvalidSignature() throws Exception
+    {
+        mockMvc.perform(
+                get(
+                        "/api/v1/cards/1234123412341234"
+                )
+                .contentType(MediaType.APPLICATION_JSON)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " +
+                                                           loginUtil.obtainSelfSignedJWT(user1_username)
+                )
+        ).andExpect(status().isUnauthorized());
     }
 }
