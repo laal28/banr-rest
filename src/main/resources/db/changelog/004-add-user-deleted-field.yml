@@ -4,7 +4,7 @@ databaseChangeLog:
       author: Aleksandr Laptev
       changes:
         - addColumn:
-            tableName: user
+            tableName: user_info
             columns:
               - column:
                   name: deleted
